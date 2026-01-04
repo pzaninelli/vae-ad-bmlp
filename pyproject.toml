@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vae-ad-bmlp"
+version = "0.1.0"
+description = "VAE-AD-BMLP two-stage pipeline: VAE -> AD metrics (gradients/PoE) -> Bayesian MLP"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Pablo G. Zaninelli"}]
+
+dependencies = [
+  "numpy",
+  "pandas",
+  "xarray",
+  "dask",
+  "tqdm",
+  "numba",
+  "scipy",
+  "torch",
+  "torchvision",
+  "pytorch-lightning",
+  "ray[tune]",
+  "pyro-ppl",
+  "typer",
+  "pyyaml",
+]
+
+[project.scripts]
+vae-ad-bmlp = "vae_ad_bmlp.cli:app"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

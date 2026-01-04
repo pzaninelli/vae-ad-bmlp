@@ -1,0 +1,88 @@
+# Example configuration for VAE-AD-BMLP (vae-ad-bmlp)
+# edit paths and time windows to match your setup.
+
+data:
+  # ERA5 hourly NetCDF glob (e.g., /data/era5/t2m_*.nc)
+  era5_glob: "/path/to/era5/2m_temperature_*.nc"
+  var_name: "t2m"
+  daily_agg: "max"
+
+  # VAE training period (baseline / counterfactual)
+  train_years: [1940, 1980]
+
+  # period used for VAE prediction / factual
+  predict_years: [1981, 2022]
+
+  # months (May..Sep by default)
+  months: [5, 6, 7, 8, 9]
+
+  region:
+    lon: [-22, 45]
+    lat: [27, 72]
+    border_window: 5
+    lon_correction: 2
+
+  # constraints
+  patch_size: [2, 2]
+  grid_shape: [28, 40]
+
+paths:
+  out_dir: "outputs"
+
+  # normalization stats saved from the VAE training split
+  norm_stats_npz: "outputs/norm_stats_train.npz"
+
+  # VAE reconstruction statistics 
+  vae_stats_nc: "outputs/vae_stats_latent{latent_dim}.nc"
+
+  # stage-2 metrics
+  poe_nc: "outputs/prob_exceedance.nc"
+  grads_nc: "outputs/metrics_grads.nc"
+
+  # Bayesian MLP outputs
+  bmlp_dir: "outputs/bmlp"
+
+  # beta: set one checkpoint explicitly 
+  vae_checkpoint: null
+
+  # beta: template for checkpoint discovery
+  vae_checkpoint_template: null
+
+vae_train:
+  latent_dims: [50, 150]
+  per_train_data: 0.85
+  seed: 98999
+  num_workers: 4
+
+  model_config:
+    lr: 1e-4
+    batch_size: 128
+    adam_beta1: 0.7
+    adam_beta2: 0.5
+    weight_decay: 1e-5
+    kl_anneal: true
+    rec_lambda: 1.0
+    max_epochs: 100
+    hp_search_mode: false
+
+vae_predict:
+  num_rep: 10000
+  sleep_seconds: 0
+
+poe:
+  # factual ("natural") and historical periods for PoE
+  nat_years: [1940, 1980]
+  hist_years: [1981, 2022]
+
+gradients:
+  # variable in the VAE stats netcdf
+  recon_mean_var: "mean"
+
+bmlp:
+  hidden_dim: 50
+  lr: 1e-3
+  num_iterations: 5000
+
+  # posterior predictive sampling
+  num_samples: 100
+  alpha: 0.05
