@@ -24,12 +24,10 @@ The default `config` targets ERA5 **2m temperature** (`t2m`) stored as hourly Ne
 ## Installation (beta)
 
 ``` bash
-# From the repo root
 python -m venv .venv
 source .venv/bin/activate
-
-pip install -U pip
-pip install -e .
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt -e .
 ```
 
 ## Quickstart (CLI)
