@@ -1,0 +1,27 @@
+# vae-ad-bmlp | Python >= 3.10
+# From the repository root, install dependencies and the CLI with:
+# python -m pip install -r requirements.txt -e .
+
+# Numerical analysis and ERA5 NetCDF data
+numpy
+pandas
+scipy
+numba
+xarray
+dask[array]
+netCDF4
+
+# VAE training, tuning and logging
+torch
+torchvision
+pytorch-lightning
+ray[tune]
+tensorboard
+
+# Bayesian MLP
+pyro-ppl
+
+# CLI, configuration and progress bars
+typer
+PyYAML
+tqdm
